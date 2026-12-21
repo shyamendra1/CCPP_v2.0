@@ -55,9 +55,13 @@ class Headland:
         theta = radians(delta_degrees)
 
         # Minimum clearance required everywhere.
-        base_offset = width / 2.0
+        # base_offset = width / 2.0
 
-        angled_turn_offset = turning_radius * abs(sin(theta) + 1)
+        base_offset = width
+
+        # angled_turn_offset = turning_radius * abs(sin(theta) + 1)
+
+        angled_turn_offset = turning_radius
 
         offset = base_offset + angled_turn_offset
 

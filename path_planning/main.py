@@ -210,7 +210,7 @@ def path():
     for n in range(len(boundary)):
         gcp.append([[boundary[n - 1][0], boundary[n - 1][1]],
                     [boundary[n][0], boundary[n][1]]])
-
+    
     start_time = time.perf_counter()
     
     out = Path_plan(gcp, save_path, width, radius, wheelbase, field_name)
@@ -219,6 +219,7 @@ def path():
     end_time = time.perf_counter()
     execution_time = end_time-start_time
     print(f"Execution time = {execution_time:.4f} sec")
+    print(f"Field name = {field_name}")
 
     return jsonify({"track":tp ,"head":head})
   

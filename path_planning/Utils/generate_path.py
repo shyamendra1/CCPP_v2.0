@@ -5,7 +5,7 @@ from Utils.helper.geodesy import Geodesy
 from Utils.helper.headland import Headland
 from Utils.helper.generate_tracks import GenerateTracks
 from Utils.helper.turn_generation import GenerateTurn
-from Utils.helper.cost_matrix import TurnCostGraph
+from Utils.helper.headland_coverage import generate_headland_coverage
 
 class Path_plan:
     def __init__(self, gcp, save_path, Application_width,turning_radius,tractor_wheelbase, field_name):
@@ -67,6 +67,9 @@ class Path_plan:
         for edge in gcp:
             polygon.append(edge[0])
 
+        area_field = Geodesy.area_of(polygon) / 4047
+        print(f'Area = {area_field:.3f} acre')
+        
         headings = list(range(0, 180, 20))
 
         for i in range(len(polygon)):
@@ -122,16 +125,6 @@ class Path_plan:
                 )
 
         tracks = planner.generate_tracks()
-        
-        cost_matrix = TurnCostGraph(
-            tracks,
-            turning_radius,
-            Application_width,
-            penalty=math.inf
-        )
-
-        cost_matrix.build_graph()
-        csv = cost_matrix.save_csv()
 
         #print("Tracks:", tracks)
         h_gcpp = []
@@ -159,14 +152,26 @@ class Path_plan:
             tractor_wheelbase
         )
 
-        path_length = sum(Geodesy.distancebet(a, b)
-            for a, b in zip(final_track, final_track[1:]))
+        headland_parts = generate_headland_coverage(
+            interior=final_track,
+            boundary=gcp,
+            width=Application_width,
+            radius=turning_radius,
+            wheelbase=tractor_wheelbase,
+        )
+        for segment in headland_parts:
+            if not segment:
+                continue
+            if final_track and Geodesy.distancebet(final_track[-1], segment[0]) > 0.01:
+                raise ValueError('Headland coverage is disconnected from interior path')
+            final_track.extend(segment[1:] if final_track else segment)
 
-        area_field = Geodesy.area_of(polygon) / 4047
-        print(f'Path length = {path_length:.2f} m')
+        # path_length = sum(Geodesy.distancebet(a, b)
+        #     for a, b in zip(final_track, final_track[1:]))
+
+
+        # print(f'Path length = {path_length:.2f} m')
         print(f'No. of tracks: {len(tracks)}')
-        print(f'Area = {area_field:.3f} acre')
-        print(f'No. of path points (including turns): {len(final_track)}')
 
         return (
             final_track,
