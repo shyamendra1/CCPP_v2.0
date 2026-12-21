@@ -92,19 +92,21 @@ class Geodesy:
        
     @staticmethod
     def area_of(polygon):
-        #polygon = [[28.43121088667339,77.33822388427893],[28.431220707811,77.33926098387042],[28.43170007818224,77.33949082494256],[28.43169024833912,77.33822381089942]]
         R = Geodesy.EARTH_RADIUS
         
-        polygon.append(polygon[0])
+        # Create a local copy without modifying the input polygon
+        vertices = polygon[:]
 
-        n_vertices = len(polygon) - 1
-        #print(f"total sides {n_vertices}")
+        if vertices[0] != vertices[-1]:
+            vertices.append(vertices[0])
+
+        n_vertices = len(vertices) - 1
         S = 0  
 
         for v in range(n_vertices):
-            t1 = radians(polygon[v][0])
-            t2 = radians(polygon[v+1][0])
-            Δλ = radians(polygon[v+1][1] - polygon[v][1])
+            t1 = radians(vertices[v][0])
+            t2 = radians(vertices[v+1][0])
+            Δλ = radians(vertices[v+1][1] - vertices[v][1])
 
             tan_1_2 = tan(t1 / 2)
             tan_2_2 = tan(t2 / 2)

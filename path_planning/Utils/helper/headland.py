@@ -210,5 +210,17 @@ class Headland:
                     )
 
                 headland.append(list(pt["point"]))
+
+                # Keep the headland pass aligned with the polygon vertices.
+                # Concave corners need the same diverging-intersection handling.
+                ppt = Geodesy.intersection_concave(
+                    pprev_end[0],
+                    pprev_end[1],
+                    pprev_heading,
+                    pnext_start[0],
+                    pnext_start[1],
+                    pnext_heading,
+                )
+                hpass.append(list(ppt["point"]))
                 
         return headland, hpass
