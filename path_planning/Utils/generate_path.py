@@ -144,28 +144,40 @@ class Path_plan:
             f"Selected heading: {best_heading}"
         )
 
-        #track with turns
-        final_track = self.turns.generate_turns(
-            tracks,
-            Application_width,
-            turning_radius,
-            tractor_wheelbase
-        )
-
-        headland_parts = generate_headland_coverage(
-            interior=final_track,
-            boundary=gcp,
-            width=Application_width,
-            radius=turning_radius,
-            wheelbase=tractor_wheelbase,
-        )
-        for segment in headland_parts:
-            if not segment:
+        # Preserve the existing track order. Only the final track orientation
+        # may change, and only if its incoming turn is forward/boundary safe.
+        candidates = []
+        failures = []
+        for reverse_last in (False, True):
+            if reverse_last and len(tracks) < 2:
                 continue
-            if final_track and Geodesy.distancebet(final_track[-1], segment[0]) > 0.01:
-                raise ValueError('Headland coverage is disconnected from interior path')
-            final_track.extend(segment[1:] if final_track else segment)
-
+            try:
+                interior = self.turns.generate_turns(
+                    tracks, Application_width, turning_radius, tractor_wheelbase,
+                    reverse_last=reverse_last, boundary=gcp)
+                headland_parts = generate_headland_coverage(
+                    interior=interior, boundary=gcp, width=Application_width,
+                    radius=turning_radius, wheelbase=tractor_wheelbase)
+                # Compare the complete resulting path, including entry cost.
+                path = list(interior)
+                for segment in headland_parts:
+                    if not segment:
+                        continue
+                    if path and Geodesy.distancebet(path[-1],segment[0]) > .01:
+                        raise ValueError('Disconnected headland coverage')
+                    path.extend(segment[1:] if path else segment)
+                total = sum(Geodesy.distancebet(u,v)
+                            for u,v in zip(path,path[1:]))
+                candidates.append((total,reverse_last,path))
+                # Common case: do not run a second complete headland search.
+                if not reverse_last:
+                    break
+            except ValueError as exc:
+                failures.append(f'{"reversed" if reverse_last else "original"} exit: {exc}')
+        if not candidates:
+            raise ValueError('Both final-track exits failed: '+'; '.join(failures))
+        _,used_reverse,final_track = min(candidates,key=lambda c:c[0])
+        print('Final track exit:', 'reversed' if used_reverse else 'original')
         # path_length = sum(Geodesy.distancebet(a, b)
         #     for a, b in zip(final_track, final_track[1:]))
 

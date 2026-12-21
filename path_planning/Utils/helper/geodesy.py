@@ -1,7 +1,6 @@
 from math import acos, ceil, hypot, atan2, radians, cos, sin, asin, sqrt, degrees, pi, tan
 import math
 import json
-import geopandas as gpd
 
 class Geodesy:
     EARTH_RADIUS = 6378100  # meters
