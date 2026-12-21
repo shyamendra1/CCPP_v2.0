@@ -57,38 +57,12 @@ not yet been implemented.
 - Integrates headland coverage into the overall
   field coverage planning process.
 
-## Path Planning Workflow
-
-The CCPP v2.0 planning pipeline follows the sequence:
-
-1. Field Boundary Marking
-2. Headland Generation
-3. Interior Track Generation (Intersection Method)
-4. Track Rearrangement (Fixed Skip Pattern)
-5. Smooth Turn Generation (Tangent-Circle Method)
-6. Headland Pass Coverage
-7. Complete Coverage Path
-
-## Algorithm Summary
-
-| Module | Method |
-|--------|--------|
-| Boundary Definition | Coordinate-Based Boundary Marking |
-| Headland Generation | Boundary Offset Method |
-| Track Generation | Line Intersection Method |
-| Track Rearrangement | Fixed Skip Pattern |
-| Turn Generation | Tangent-Circle Method |
-| Headland Coverage | Sequential Headland Passes |
-
 ## Current Version
 
 **Version:** 2.0
 
 ### Implemented
-- Field boundary marking
-- Headland generation
 - Intersection-based track generation
-- Fixed skip-pattern track rearrangement
 - Smooth turns using tangent-circle geometry
 - Headland pass generation and coverage
 
