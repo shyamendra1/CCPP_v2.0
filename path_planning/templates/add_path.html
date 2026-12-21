@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Old Logic - Simulator</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #2c3e50;
+}
+
+#map {
+    height: 100vh;
+    width: 100%;
+}
+
+#header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.top-bar {
+    background: rgba(0,0,0,.85);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.top-bar h2 {
+    margin: 0;
+    color: white;
+    font-size: 18px;
+}
+
+.back-btn {
+    position: absolute;
+    left: 8px;
+    background: #7f8c8d;
+    color: white;
+    padding: 7px 11px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.panel {
+    background: rgba(0,0,0,.72);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.controls,
+.buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+select {
+    padding: 7px;
+    border-radius: 5px;
+    border: none;
+    width: 180px;
+}
+
+.btn {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    width: 180px;
+}
+
+.path {
+    background: #9b59b6;
+}
+
+.save {
+    background: #2ecc71;
+}
+
+#status {
+    font-size: 13px;
+    color: #ecf0f1;
+    text-align: center;
+}
+
+.simulator {
+    position: fixed;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    width: min(520px, 92vw);
+    background: rgba(0,0,0,.82);
+    padding: 7px 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.4);
+}
+
+.simulator-title {
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.simulator-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.sim-btn {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.play-btn { background: #27ae60; }
+.pause-btn { background: #f39c12; }
+.reset-btn { background: #e74c3c; }
+
+.sim-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#pathSlider {
+    width: 100%;
+    margin: 5px 0 2px;
+    cursor: pointer;
+}
+
+#pathSlider:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#simulatorInfo {
+    color: #ecf0f1;
+    text-align: center;
+    font-size: 11px;
+}
+
+.vehicle-marker {
+    width: 18px;
+    height: 18px;
+    background: #0095ff;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #2980b9, 0 0 10px rgba(0,0,0,.8);
+}
+
+.start-label {
+    background: #27ae60;
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+.end-label {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+.tractor-marker {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.tractor-body {
+    position: absolute;
+    width: 34px;
+    height: 24px;
+    left: 3px;
+    top: 8px;
+}
+
+/* Main tractor chassis */
+.tractor-body::after {
+    content: "";
+    position: absolute;
+    width: 29px;
+    height: 8px;
+    left: 3px;
+    bottom: 5px;
+    background: #0066b3;
+    border-radius: 3px 5px 3px 3px;
+    border: 1px solid #004b82;
+    z-index: 3;
+}
+
+/* Tractor cabin */
+.tractor-cabin {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    left: 9px;
+    top: 0;
+    background: #0875c1;
+    border: 2px solid #004b82;
+    border-radius: 2px 3px 0 0;
+    z-index: 4;
+}
+
+/* Cabin window */
+.tractor-cabin::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 8px;
+    left: 2px;
+    top: 2px;
+    background: #b9e6f7;
+    border: 1px solid #003f6c;
+    border-radius: 1px;
+}
+
+/* Hood */
+.tractor-hood {
+    position: absolute;
+    width: 15px;
+    height: 8px;
+    right: 0;
+    top: 10px;
+    background: #0066b3;
+    border: 1px solid #004b82;
+    border-radius: 1px 4px 2px 1px;
+    z-index: 4;
+}
+
+/* Front grille */
+.tractor-hood::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 5px;
+    right: -2px;
+    top: 1px;
+    background: #333;
+    border-radius: 1px;
+}
+
+/* Exhaust pipe */
+.tractor-exhaust {
+    position: absolute;
+    width: 3px;
+    height: 9px;
+    left: 5px;
+    top: 2px;
+    background: #333;
+    border-radius: 2px 2px 0 0;
+    z-index: 5;
+}
+
+.tractor-exhaust::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 3px;
+    left: -1.5px;
+    top: -2px;
+    background: #333;
+    border-radius: 50%;
+}
+
+/* Wheels */
+.tractor-wheel {
+    position: absolute;
+    border-radius: 50%;
+    background: #222;
+    border: 2px solid #111;
+    z-index: 6;
+}
+
+.tractor-wheel::after {
+    content: "";
+    position: absolute;
+    width: 45%;
+    height: 45%;
+    left: 27.5%;
+    top: 27.5%;
+    border-radius: 50%;
+    background: #aaa;
+    border: 1px solid #777;
+}
+
+.tractor-wheel-rear {
+    width: 15px;
+    height: 15px;
+    left: 4px;
+    bottom: 0;
+}
+
+.tractor-wheel-front {
+    width: 9px;
+    height: 9px;
+    right: 0;
+    bottom: 2px;
+}
+
+
+@media (max-width: 700px) {
+    .controls,
+    .buttons {
+        flex-wrap: wrap;
+    }
+
+    select,
+    .btn {
+        width: 145px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="header">
+    <div class="top-bar">
+        <button class="back-btn" onclick="goBack()">⬅ Back</button>
+        <h2>🧭 Path Planner</h2>
+    </div>
+
+    <div class="panel">
+        <div class="controls">
+            <select id="tractorSelect"></select>
+            <select id="implementSelect"></select>
+            <select id="farmSelect" onchange="onFarmChange()"></select>
+        </div>
+
+        <div class="buttons">
+            <button class="btn path" onclick="generatePath()">Generate Path</button>
+            <button class="btn save" onclick="saveConfig()">💾 Save</button>
+        </div>
+
+        <div id="status"></div>
+    </div>
+</div>
+
+<div id="map"></div>
+
+<div class="simulator">
+    <div class="simulator-title">🚜 Path Simulator</div>
+
+    <div class="simulator-buttons">
+        <button id="playButton" class="sim-btn play-btn"
+                onclick="playSimulation()" disabled>▶ Play</button>
+
+        <button id="pauseButton" class="sim-btn pause-btn"
+                onclick="pauseSimulation()" disabled>⏸ Pause</button>
+
+        <button id="resetButton" class="sim-btn reset-btn"
+                onclick="resetSimulation()" disabled>↺ Reset</button>
+    </div>
+
+    <input type="range" id="pathSlider"
+           min="0" max="1000" value="0"
+           step="1" disabled
+           oninput="sliderChanged()">
+
+    <div id="simulatorInfo">Generate a path to start simulation</div>
+</div>
+
+<script>
+const ACCESS_TOKEN =
+    "pk.eyJ1Ijoic3VtaXRjaGF0dGVyamVlIiwiYSI6ImNrd2prODhoazB6enIycHBrZmRrY2FtMGkifQ.WS22x5YJykpK9aFATKT8EA";
+
+const map = L.map("map").setView([12.786944, 77.690875], 19);
+
+L.tileLayer(
+    `https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.png?access_token=${ACCESS_TOKEN}`,
+    {
+        maxZoom: 24,
+        tileSize: 512,
+        zoomOffset: -1
+    }
+).addTo(map);
+
+
+
+let farmPolygon = null;
+let pathPolyline = null;
+let headline = null;
+let generatedPath = [];
+
+let tractors = [];
+let implements = [];
+let farms = [];
+
+let startMarker = null;
+let endMarker = null;
+let vehicleMarker = null;
+
+let animationPath = [];
+let simulationPosition = 0;
+let animationFrame = null;
+let simulationRunning = false;
+let lastAnimationTime = null;
+
+const SIMULATION_SPEED = 0.1;
+const INTERMEDIATE_DISTANCE = 1;
+
+async function loadData() {
+    tractors = await (await fetch("/tractor/get_tractors")).json();
+    implements = await (await fetch("/implement/get_implements")).json();
+    farms = await (await fetch("/farm/get_farms")).json();
+
+    fillDropdown("tractorSelect", tractors);
+    fillDropdown("implementSelect", implements);
+    fillDropdown("farmSelect", farms);
+}
+
+function fillDropdown(id, data) {
+    const select = document.getElementById(id);
+    select.innerHTML = "<option value=''>Select</option>";
+
+    data.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.name;
+        option.text = item.name;
+        select.appendChild(option);
+    });
+}
+
+function onFarmChange() {
+    const name = document.getElementById("farmSelect").value;
+    const farm = farms.find(f => f.name === name);
+
+    if (farm) drawFarm(farm.boundary);
+}
+
+function drawFarm(points) {
+    if (farmPolygon) map.removeLayer(farmPolygon);
+
+    farmPolygon = L.polygon(points, {
+        color: "white"
+    }).addTo(map);
+
+    map.fitBounds(farmPolygon.getBounds());
+}
+
+async function generatePath() {
+    const tractorName = document.getElementById("tractorSelect").value;
+    const implementName = document.getElementById("implementSelect").value;
+    const farmName = document.getElementById("farmSelect").value;
+
+    if (!tractorName || !implementName || !farmName) {
+        showStatus("❌ Select all fields", "red");
+        return;
+    }
+
+    const tractor = tractors.find(t => t.name === tractorName);
+    const implement = implements.find(i => i.name === implementName);
+    const farm = farms.find(f => f.name === farmName);
+
+    showStatus("⏳ Generating path...", "yellow");
+
+    try {
+        const res = await fetch("/path", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                tractor,
+                implement,
+                farm
+            })
+        });
+
+        const result = await res.json();
+
+        generatedPath = result.track;
+        const headland = result.head;
+
+        if (pathPolyline) map.removeLayer(pathPolyline);
+        if (headline) map.removeLayer(headline);
+
+        headline = L.polyline(headland, {
+            color: "white",
+            weight: 3
+        }).addTo(map);
+
+        pathPolyline = L.polyline(generatedPath, {
+            color: "yellow",
+            weight: 4
+        }).addTo(map);
+
+        initializeSimulator();
+
+        showStatus("✅ Path displayed", "green");
+    } catch (error) {
+        console.error(error);
+        showStatus("❌ Path generation failed", "red");
+    }
+}
+
+function initializeSimulator() {
+    pauseSimulation();
+
+    if (startMarker) map.removeLayer(startMarker);
+    if (endMarker) map.removeLayer(endMarker);
+    if (vehicleMarker) map.removeLayer(vehicleMarker);
+
+    startMarker = null;
+    endMarker = null;
+    vehicleMarker = null;
+
+    if (!generatedPath || generatedPath.length < 2) {
+        disableSimulator();
+        return;
+    }
+
+    /*
+     * Create equally spaced animation points.
+     * The original generatedPath is kept unchanged.
+     */
+    animationPath = createEqualDistancePath(
+        [...generatedPath],
+        INTERMEDIATE_DISTANCE
+    );
+
+    const startPoint = animationPath[0];
+    const endPoint = animationPath[animationPath.length - 1];
+
+    startMarker = L.circleMarker(startPoint, {
+        radius: 8,
+        color: "white",
+        weight: 3,
+        fillColor: "#27ae60",
+        fillOpacity: 2,
+        zIndexOffset: 2000
+    }).addTo(map);
+
+    // startMarker.bindTooltip("START", {
+    //     permanent: true,
+    //     direction: "top",
+    //     className: "start-label"
+    // });
+
+    endMarker = L.circleMarker(endPoint, {
+        radius: 8,
+        color: "white",
+        weight: 3,
+        fillColor: "#e74c3c",
+        fillOpacity: 1
+    }).addTo(map);
+
+    // endMarker.bindTooltip("END", {
+    //     permanent: true,
+    //     direction: "top",
+    //     className: "end-label"
+    // });
+
+    // const vehicleIcon = L.divIcon({
+    //     className: "",
+    //     html: `
+    //         <div class="tractor-marker">
+    //             <div class="tractor-body">
+    //                 <div class="tractor-cabin"></div>
+    //                 <div class="tractor-hood"></div>
+    //                 <div class="tractor-exhaust"></div>
+    //                 <div class="tractor-wheel tractor-wheel-rear"></div>
+    //                 <div class="tractor-wheel tractor-wheel-front"></div>
+    //             </div>
+    //         </div>
+    //     `,
+    //     iconSize: [40, 40],
+    //     iconAnchor: [20, 20]
+    // });
+
+    const vehicleIcon = L.divIcon({
+        className: "",
+        html: '<div class="vehicle-marker"></div>',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+    });
+
+
+    vehicleMarker = L.marker(startPoint, {
+        icon: vehicleIcon,
+        zIndexOffset: 1000
+    }).addTo(map);
+
+    simulationPosition = 0;
+
+    const slider = document.getElementById("pathSlider");
+    slider.min = 0;
+    slider.max = 1000;
+    slider.value = 0;
+    slider.disabled = false;
+
+    document.getElementById("playButton").disabled = false;
+    document.getElementById("pauseButton").disabled = false;
+    document.getElementById("resetButton").disabled = false;
+
+    updateVehicle();
+}
+
+function disableSimulator() {
+    document.getElementById("playButton").disabled = true;
+    document.getElementById("pauseButton").disabled = true;
+    document.getElementById("resetButton").disabled = true;
+    document.getElementById("pathSlider").disabled = true;
+}
+
+/*
+ * Creates points at approximately equal geographic distances.
+ *
+ * Example:
+ *
+ * Original:
+ * A -------- B -- C ---------------- D
+ *
+ * Animation:
+ * A - - - - - - - - - - - - - - - - D
+ *
+ * Every animation segment is approximately the same length.
+ */
+function createEqualDistancePath(path, spacingMeters) {
+    if (!path || path.length < 2) return path || [];
+
+    const result = [path[0]];
+
+    for (let i = 0; i < path.length - 1; i++) {
+        const start = L.latLng(path[i]);
+        const end = L.latLng(path[i + 1]);
+
+        const distance = start.distanceTo(end);
+
+        if (distance === 0) continue;
+
+        const steps = Math.max(
+            1,
+            Math.ceil(distance / spacingMeters)
+        );
+
+        for (let j = 1; j <= steps; j++) {
+            const ratio = j / steps;
+
+            const lat =
+                start.lat +
+                (end.lat - start.lat) * ratio;
+
+            const lng =
+                start.lng +
+                (end.lng - start.lng) * ratio;
+
+            result.push([lat, lng]);
+        }
+    }
+
+    return result;
+}
+
+function getPointAtPosition(position) {
+    if (!animationPath.length) return null;
+
+    const index = Math.floor(position);
+    const nextIndex = Math.min(
+        index + 1,
+        animationPath.length - 1
+    );
+
+    const fraction = position - index;
+
+    const point1 = animationPath[index];
+    const point2 = animationPath[nextIndex];
+
+    return [
+        point1[0] + (point2[0] - point1[0]) * fraction,
+        point1[1] + (point2[1] - point1[1]) * fraction
+    ];
+}
+
+function playSimulation() {
+    if (!animationPath || animationPath.length < 2) {
+        showStatus("❌ Generate path first", "red");
+        return;
+    }
+
+    if (simulationRunning) return;
+
+    if (simulationPosition >= animationPath.length - 1) {
+        simulationPosition = 0;
+    }
+
+    simulationRunning = true;
+    lastAnimationTime = null;
+
+    animationFrame = requestAnimationFrame(
+        animateSimulation
+    );
+}
+
+function animateSimulation(timestamp) {
+    if (!simulationRunning) return;
+
+    if (lastAnimationTime === null) {
+        lastAnimationTime = timestamp;
+    }
+
+    const deltaTime =
+        timestamp - lastAnimationTime;
+
+    lastAnimationTime = timestamp;
+
+    simulationPosition +=
+        deltaTime * SIMULATION_SPEED;
+
+    if (
+        simulationPosition >=
+        animationPath.length - 1
+    ) {
+        simulationPosition =
+            animationPath.length - 1;
+
+        updateVehicle();
+        pauseSimulation();
+        return;
+    }
+
+    updateVehicle();
+
+    animationFrame = requestAnimationFrame(
+        animateSimulation
+    );
+}
+
+function pauseSimulation() {
+    simulationRunning = false;
+
+    if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+    }
+
+    lastAnimationTime = null;
+}
+
+function resetSimulation() {
+    pauseSimulation();
+
+    simulationPosition = 0;
+
+    document.getElementById(
+        "pathSlider"
+    ).value = 0;
+
+    updateVehicle();
+
+    if (animationPath.length) {
+        map.panTo(animationPath[0]);
+    }
+}
+
+function sliderChanged() {
+    if (!animationPath || animationPath.length < 2) {
+        return;
+    }
+
+    pauseSimulation();
+
+    const slider =
+        document.getElementById("pathSlider");
+
+    simulationPosition =
+        Number(slider.value) / 1000 *
+        (animationPath.length - 1);
+
+    updateVehicle();
+}
+
+let coveredPath = null;
+
+function updateVehicle() {
+    if (!vehicleMarker || !animationPath.length) return;
+
+    const point = getPointAtPosition(simulationPosition);
+    vehicleMarker.setLatLng(point);
+
+    if (coveredPath) map.removeLayer(coveredPath);
+    coveredPath = L.polyline(
+        animationPath.slice(0, Math.floor(simulationPosition) + 1),
+        { color: "#047F40", weight: 4.5 }
+    ).addTo(map);
+
+    const slider = document.getElementById("pathSlider");
+    slider.value = simulationPosition / (animationPath.length - 1) * 1000;
+    updateSimulatorInfo();
+}
+
+function updateSimulatorInfo() {
+    if (!animationPath || animationPath.length < 2) {
+        document.getElementById(
+            "simulatorInfo"
+        ).innerHTML =
+            "Generate a path to start simulation";
+
+        return;
+    }
+
+    const point =
+        getPointAtPosition(simulationPosition);
+
+    const progress =
+        simulationPosition /
+        (animationPath.length - 1) *
+        100;
+
+    document.getElementById(
+        "simulatorInfo"
+    ).innerHTML =
+        `Progress: ${progress.toFixed(1)}%
+        &nbsp; | &nbsp;
+        Lat: ${point[0].toFixed(6)}
+        &nbsp; | &nbsp;
+        Lng: ${point[1].toFixed(6)}`;
+}
+
+async function saveConfig() {
+    const tractorName =
+        document.getElementById("tractorSelect").value;
+
+    const implementName =
+        document.getElementById("implementSelect").value;
+
+    const farmName =
+        document.getElementById("farmSelect").value;
+
+    if (!tractorName || !implementName || !farmName) {
+        showStatus("❌ Select all fields", "red");
+        return;
+    }
+
+    if (!generatedPath.length) {
+        showStatus("❌ Generate path first", "red");
+        return;
+    }
+
+    const pathName = prompt("Enter Path Name:");
+
+    if (!pathName || !pathName.trim()) {
+        showStatus("❌ Path name required", "red");
+        return;
+    }
+
+    const data = {
+        name: pathName.trim(),
+
+        tractor: tractors.find(
+            t => t.name === tractorName
+        ),
+
+        implement: implements.find(
+            i => i.name === implementName
+        ),
+
+        farm: farms.find(
+            f => f.name === farmName
+        ),
+
+        path: generatedPath
+    };
+
+    try {
+        const res = await fetch(
+            "/paths/save_config",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            }
+        );
+
+        const result = await res.json();
+
+        if (result.status === "saved") {
+            showStatus(
+                "💾 Saved: " + pathName,
+                "green"
+            );
+
+            goBack();
+        } else {
+            showStatus(
+                "❌ Save Failed",
+                "red"
+            );
+        }
+    } catch (error) {
+        console.error(error);
+
+        showStatus(
+            "❌ Save Failed",
+            "red"
+        );
+    }
+}
+
+function goBack() {
+    window.location.href = "/paths";
+}
+
+function showStatus(msg, color) {
+    const el =
+        document.getElementById("status");
+
+    el.innerHTML = msg;
+    el.style.color = color;
+}
+
+loadData();
+</script>
+
+</body>
+</html>
