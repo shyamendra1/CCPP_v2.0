@@ -52,6 +52,13 @@ class GenerateTracks:
     
     def generate_tracks(self):
 
+        if len(self.polygon.vertices) < 3:
+            raise ValueError(
+                "Track generation failed: Inner coverage polygon "
+                f"has {len(self.polygon.vertices)} vertices. "
+                "Check headland generation"
+            )
+
         (
             midpoint,
             edge_heading,

@@ -87,35 +87,55 @@ class Path_plan:
 
         best_headland_polygon = []
         best_heading = None
-        cost_max = 0
+        cost_max = 0.0
+
+        if len(polygon) > 1 and polygon[0] == polygon[-1]:
+            polygon = polygon[:-1]
 
         for heading in headings:
-
             try:
-
-                headland_polygon, headland_pass = (
-                    Headland.build_headland(
-                        polygon,
-                        heading,
-                        Application_width,
-                        turning_radius
-                    )
+                headland_polygon, headland_pass = Headland.build_headland(
+                    polygon,
+                    heading,
+                    Application_width,
+                    turning_radius
                 )
 
-                cost = Geodesy.area_of(headland_polygon)
+                # Reject polygons that cannot define a valid area
+                if len(headland_polygon) < 3:
+                    print(
+                        f"Heading {heading}: "
+                        f"Invalid headland polygon "
+                        f"({len(headland_polygon)} vertices)"
+                    )
+                    continue
+
+                cost = abs(Geodesy.area_of(headland_polygon))
+
+                # Reject zero-area or non-finite results
+                if not math.isfinite(cost) or cost <= 0:
+                    print(
+                        f"Heading {heading}: "
+                        f"Invalid polygon area = {cost}"
+                    )
+                    continue
 
                 if cost > cost_max:
                     cost_max = cost
-                    
                     best_headland_polygon = headland_polygon
                     best_heading = heading
+
             except Exception as e:
+                print(f"Heading {heading} failed: {e}")
+                continue
 
-                print(
-                    f"Heading {heading} failed: {e}"
-                )
-
-                continue               
+        # Prevent passing an empty polygon to GenerateTracks
+        if not best_headland_polygon:
+            raise ValueError(
+                "No valid inner headland polygon generated. "
+                "Check inward offset, field geometry, "
+                "and headland intersections."
+            )            
 
         planner = GenerateTracks(
                     best_headland_polygon,
@@ -144,28 +164,42 @@ class Path_plan:
             f"Selected heading: {best_heading}"
         )
 
-        #track with turns
-        final_track = self.turns.generate_turns(
-            tracks,
-            Application_width,
-            turning_radius,
-            tractor_wheelbase
-        )
-
-        headland_parts = generate_headland_coverage(
-            interior=final_track,
-            boundary=gcp,
-            width=Application_width,
-            radius=turning_radius,
-            wheelbase=tractor_wheelbase,
-        )
-        for segment in headland_parts:
-            if not segment:
+        # Preserve the existing track order. Only the final track orientation
+        # may change, and only if its incoming turn is forward/boundary safe.
+        candidates = []
+        failures = []
+        for reverse_last in (False, True):
+            if reverse_last and len(tracks) < 2:
                 continue
-            if final_track and Geodesy.distancebet(final_track[-1], segment[0]) > 0.01:
-                raise ValueError('Headland coverage is disconnected from interior path')
-            final_track.extend(segment[1:] if final_track else segment)
-
+            try:
+                interior = self.turns.generate_turns(
+                    tracks, Application_width, turning_radius, tractor_wheelbase,
+                    reverse_last=reverse_last, boundary=gcp)
+                
+                headland_parts = generate_headland_coverage(
+                    interior=interior, boundary=gcp, width=Application_width,
+                    radius=turning_radius, wheelbase=tractor_wheelbase)
+                
+                # Compare the complete resulting path, including entry cost.
+                path = list(interior)
+                for segment in headland_parts:
+                    if not segment:
+                        continue
+                    if path and Geodesy.distancebet(path[-1],segment[0]) > .01:
+                        raise ValueError('Disconnected headland coverage')
+                    path.extend(segment[1:] if path else segment)
+                total = sum(Geodesy.distancebet(u,v)
+                            for u,v in zip(path,path[1:]))
+                candidates.append((total,reverse_last,path))
+                # Common case: do not run a second complete headland search.
+                if not reverse_last:
+                    break
+            except ValueError as exc:
+                failures.append(f'{"reversed" if reverse_last else "original"} exit: {exc}')
+        if not candidates:
+            raise ValueError('Both final-track exits failed: '+'; '.join(failures))
+        _,used_reverse,final_track = min(candidates,key=lambda c:c[0])
+        print('Final track exit:', 'reversed' if used_reverse else 'original')
         # path_length = sum(Geodesy.distancebet(a, b)
         #     for a, b in zip(final_track, final_track[1:]))
 

@@ -203,7 +203,9 @@ class GenerateTurn:
         tracks,
         application_width,
         turning_radius,
-        tractor_wheelbase
+        tractor_wheelbase,
+        reverse_last=False,
+        boundary=None
     ):
         """
         Arrange tracks, orient them in a snake pattern, and generate
@@ -230,7 +232,9 @@ class GenerateTurn:
                 oriented_tracks.append([start, end])
             else:
                 oriented_tracks.append([end, start])
-            
+        if reverse_last and len(oriented_tracks) >= 2:
+            oriented_tracks[-1].reverse()
+
         #print(oriented_tracks)
 
         final_track = []
@@ -253,6 +257,28 @@ class GenerateTurn:
                 current_exit
             )[0]
 
+            if reverse_last and i == len(oriented_tracks) - 2:
+                if boundary is None:
+                    raise ValueError('Boundary required for alternative last-track exit')
+                polygon = [list(edge[0]) for edge in boundary]
+                if len(polygon)>1 and self.geo.distancebet(polygon[0],polygon[-1])<.01:
+                    polygon.pop()
+                next_heading = self.geo.angle(next_track[0],next_track[1])[0]
+                # Find the shortest feasible forward-only approach to reversed last track.
+                connector = None
+                for mode,lengths in self.geo.dubins_options(
+                        current_exit,current_travel_bearing,next_entry,
+                        next_heading,turning_radius):
+                    path = self.geo.sample_dubins(current_exit,current_travel_bearing,
+                        next_entry,next_heading,turning_radius,mode,lengths,.25)
+                    if path and self.geo.footprint_valid(path,polygon,
+                            application_width,application_width/2):
+                        connector = path
+                        break
+                if connector is None:
+                    raise ValueError('Reversed final track has no boundary-safe forward connector')
+                final_track.append(connector[1:])
+                continue
             try:
                 turn = self.flatturn(
                     current_exit,

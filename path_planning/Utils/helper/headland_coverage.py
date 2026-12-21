@@ -20,7 +20,6 @@ def _arc_heading(ring, idx):
 
 def _connect(start,heading,goal,goal_heading,radius,poly,width,half,front,rear,
              max_length=None,core=None):
-    best=None
     for mode,lengths in G.dubins_options(start,heading,goal,goal_heading,radius):
         distance=sum(lengths)*radius
         if max_length is not None and distance>max_length: continue
@@ -28,8 +27,67 @@ def _connect(start,heading,goal,goal_heading,radius,poly,width,half,front,rear,
         if path is None: continue
         if not G.footprint_valid(path,poly,width,half,front,rear): continue
         if core is not None and any(G.inside(p,core) for p in path): continue
-        if best is None or distance<best[0]: best=(distance,path)
-    return best
+        return (distance,path)  # options are sorted by length
+    return None
+
+
+def _monotone_exit(path, core):
+    """Once the vehicle leaves the interior core, it must not return."""
+    left = False
+    for point in path:
+        if not G.inside(point, core):
+            left = True
+        elif left:
+            return False
+    return True
+
+
+def _staged_entries(pose, heading, ring, edges, bridges, poly, core,
+                    width, radius, half, front, rear, margin):
+    """Fallback only: join H1 via a forward, heading-continuous waypoint.
+
+    Every leg is a validated Dubins path. This changes only the H1 entry,
+    not the ring traversal or corner-to-corner pass transitions.
+    """
+    candidates = []
+    # Build feasible first legs once, rather than for every H1 target.
+    stages = []
+    for distance in (2*radius, 4*radius):
+        for bearing_delta in (-90, -45, 0, 45, 90):
+            stage = G.points(pose, distance, heading+bearing_delta)
+            if not G.inside(stage, core):
+                continue
+            for heading_delta in (-45, 0, 45):
+                stage_heading = (heading+heading_delta) % 360
+                first = _connect(pose, heading, stage, stage_heading, radius,
+                                 poly, width, half, front, rear)
+                if first and _monotone_exit(first[1], core):
+                    stages.append((first[0], stage, stage_heading, first[1]))
+    stages.sort(key=lambda item: item[0])
+    # Limit fallback work; prioritize nearby feasible forward poses.
+    stages = stages[:8]
+    for e, edge in enumerate(edges):
+        corner = (e-1) % len(poly)
+        if any(corner not in bridges[k] for k in bridges):
+            continue
+        a, b = ring[edge[0]], ring[edge[1]]
+        h = G.angle(a, b)[0]
+        length = G.distancebet(a, b)
+        safe = max(1., front, rear)+margin
+        for fraction in (.25, .5, .75):
+            x = length*fraction
+            if not safe < x < length-safe:
+                continue
+            goal = G.point_on_edge(ring, edge, x)
+            for cost1, stage, stage_heading, first_path in stages:
+                second = _connect(stage, stage_heading, goal, h, radius,
+                                  poly, width, half, front, rear)
+                if not second:
+                    continue
+                path = first_path+second[1][1:]
+                if _monotone_exit(path, core):
+                    candidates.append((cost1+second[0], e, corner, goal, path))
+    return sorted(candidates, key=lambda c: c[0])[:1]
 
 
 def generate_headland_coverage(interior,boundary,width,radius,wheelbase,
@@ -155,6 +213,13 @@ def generate_headland_coverage(interior,boundary,width,radius,wheelbase,
                         elif left:bad=True;break
                     if bad:continue
                     entries.append((first[0]+lead,e,corner,goal,path))
+    if not entries:
+        entries = _staged_entries(pose, heading, ring, edges, bridges, poly,
+                                  core, width, radius, half,
+                                  front_overhang, rear_overhang, margin)
+    if not entries and not any(bridges[k] for k in bridges):
+        raise ValueError('No feasible corner bridges between headland passes; '
+                         'H1 entry search cannot solve this geometry')
     if not entries:
         raise ValueError('No forward-only, boundary-safe H1 entry for this final pose; '
                          'a different last-track exit or a reverse maneuver is required')
