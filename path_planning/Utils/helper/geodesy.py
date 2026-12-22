@@ -914,3 +914,60 @@ class Geodesy:
                 options.append((sum(lengths)*radius,pts))
         return min(options,key=lambda item:item[0]) if options else None
 
+    @staticmethod
+    def turn_region_valid(path, field, work_polygon, width, half_width=None,
+                          front=0.0, rear=0.0, tolerance=0.08):
+        """Validate a connector outside the convex interior working polygon.
+
+        Touching the inner polygon boundary at track endpoints is allowed;
+        entering its interior is not. Uses local metre coordinates and exact
+        segment/convex-polygon clipping, so long straight chords cannot hide
+        crossings between sparse path samples.
+        """
+        if len(path) < 2 or len(work_polygon) < 3:
+            return False
+        if not Geodesy.footprint_valid(Geodesy.densify(path, .4), field,
+                                      width, (width/2 if half_width is None else half_width),
+                                      front, rear):
+            return False
+        lat0, lon0 = work_polygon[0]
+        scale_y = Geodesy.EARTH_RADIUS * pi / 180.0
+        scale_x = scale_y * cos(radians(lat0))
+        def xy(p):
+            return ((p[1]-lon0)*scale_x, (p[0]-lat0)*scale_y)
+        vertices = [xy(p) for p in work_polygon]
+        area = sum(vertices[i][0]*vertices[(i+1)%len(vertices)][1]
+                   - vertices[(i+1)%len(vertices)][0]*vertices[i][1]
+                   for i in range(len(vertices)))
+        orientation = 1 if area > 0 else -1
+        edges=[]
+        for a,b in zip(vertices,vertices[1:]+vertices[:1]):
+            dx,dy=b[0]-a[0],b[1]-a[1]
+            length=hypot(dx,dy)
+            if length < 1e-6:
+                return False
+            edges.append((a,dx,dy,length))
+        # Segment clipping: an interior crossing exists when a nonzero
+        # parameter interval satisfies every convex half-plane strictly.
+        for p,q in zip(path,path[1:]):
+            x0,y0=xy(p);x1,y1=xy(q)
+            lo,hi=0.0,1.0
+            for (ax,ay),dx,dy,length in edges:
+                f0=orientation*(dx*(y0-ay)-dy*(x0-ax))/length
+                f1=orientation*(dx*(y1-ay)-dy*(x1-ax))/length
+                slope=f1-f0
+                if abs(slope)<1e-10:
+                    if f0<=tolerance:
+                        hi=-1.0
+                        break
+                else:
+                    cut=(tolerance-f0)/slope
+                    if slope>0:
+                        lo=max(lo,cut)
+                    else:
+                        hi=min(hi,cut)
+                if hi<=lo:
+                    break
+            if hi>lo+1e-8:
+                return False
+        return True

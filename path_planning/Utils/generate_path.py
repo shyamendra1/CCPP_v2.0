@@ -174,7 +174,8 @@ class Path_plan:
             try:
                 interior = self.turns.generate_turns(
                     tracks, Application_width, turning_radius, tractor_wheelbase,
-                    reverse_last=reverse_last, boundary=gcp)
+                    reverse_last=reverse_last, boundary=gcp,
+                    work_polygon=best_headland_polygon)
                 
                 headland_parts = generate_headland_coverage(
                     interior=interior, boundary=gcp, width=Application_width,
