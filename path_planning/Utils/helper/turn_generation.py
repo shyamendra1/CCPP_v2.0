@@ -221,17 +221,7 @@ class GenerateTurn:
             inner.pop()
         if len(inner)<3:
             raise ValueError('Invalid protected working polygon')
-        
         # Project locally to metres for exact convex segment clipping.
-        
-        
-        '''
-        
-        To be removed as local conversion is not allowed
-        
-        '''
-
-
         from math import hypot
         lat0,lon0=inner[0]
         scale_y=self.geo.EARTH_RADIUS*pi/180
@@ -253,7 +243,6 @@ class GenerateTurn:
             size=hypot(dx,dy)
             if size<1e-6:raise ValueError('Degenerate inner polygon')
             edges.append((a,dx,dy,size))
-
         def crosses_core(path):
             for p,q in zip(path,path[1:]):
                 x0,y0=xy(p);x1,y1=xy(q)
@@ -284,7 +273,6 @@ class GenerateTurn:
         # are reused during limited backtracking.
         cache={}
         trials=[0]
-
         def connector(i,di,j,dj):
             key=(i,di,j,dj)
             if key in cache:return cache[key]
@@ -322,7 +310,6 @@ class GenerateTurn:
         paths=[]
         remaining=list(range(1,len(oriented)))
         max_trials=max(120,min(800,12*len(oriented)))
-
         def solve():
             if not remaining:return True
             if trials[0]>=max_trials:return False

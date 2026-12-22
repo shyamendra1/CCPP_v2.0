@@ -19,6 +19,7 @@ class Path_plan:
         self.tractor_wheelbase=tractor_wheelbase
         self.turns = GenerateTurn()
         self.field_name = field_name
+        self.planning_warnings = []
 
         
     def path(self):
@@ -47,12 +48,43 @@ class Path_plan:
             "Turning_radius":self.turning_radius,
             "Tractor_wheelbase": self.tractor_wheelbase,
             "path_points":path_points,
-            "headland":headland
+            "headland":headland,
+            "planning_warnings":self.planning_warnings,
+            "validated":not bool(self.planning_warnings)
         }
 
        
         with open(self.savepath, "w") as file:
             json.dump(data, file, indent=4)
+
+    def _nominal_interior(self, tracks, width, radius, wheelbase, reverse_last):
+        """Fallback interior route for display, using geodesic turn geometry."""
+        G=Geodesy
+        arranged=self.turns.arrange(tracks,width,radius,wheelbase)
+        oriented=[]
+        for i,(a,b) in enumerate(arranged):
+            oriented.append([list(a),list(b)] if i%2==0 else [list(b),list(a)])
+        if reverse_last and len(oriented)>1:oriented[-1].reverse()
+        if not oriented:return []
+        result=list(oriented[0])
+        for i in range(len(oriented)-1):
+            a,b=oriented[i];c,d=oriented[i+1]
+            h0=G.angle(a,b)[0];h1=G.angle(c,d)[0]
+            connector=None
+            if reverse_last and i==len(oriented)-2:
+                for mode,lengths in G.dubins_options(b,h0,c,h1,radius):
+                    pts=G.sample_dubins(b,h0,c,h1,radius,mode,lengths,.35)
+                    if pts:
+                        connector=pts;break
+            else:
+                try:connector=self.turns.flatturn(b,c,radius,1,h0)
+                except (ValueError,ZeroDivisionError,OverflowError):pass
+            if not connector:
+                self.planning_warnings.append(
+                    f'Unvalidated direct connection between tracks {i} and {i+1}')
+                connector=[b,c]
+            result.extend(connector[1:]);result.append(d)
+        return result
 
     #------------------------------------------------------------------------------------------LOC
 
@@ -198,9 +230,42 @@ class Path_plan:
             except ValueError as exc:
                 failures.append(f'{"reversed" if reverse_last else "original"} exit: {exc}')
         if not candidates:
-            raise ValueError('Both final-track exits failed: '+'; '.join(failures))
-        _,used_reverse,final_track = min(candidates,key=lambda c:c[0])
-        print('Final track exit:', 'reversed' if used_reverse else 'original')
+            self.planning_warnings.append('No fully validated interior-to-headland route: '
+                                          +'; '.join(failures))
+            nominal_attempts=[]
+            for reverse_nominal in (False,True):
+                mark=len(self.planning_warnings)
+                nominal=self._nominal_interior(tracks,Application_width,
+                                               turning_radius,tractor_wheelbase,
+                                               reverse_nominal)
+                try:
+                    parts=generate_headland_coverage(
+                        interior=nominal,boundary=gcp,width=Application_width,
+                        radius=turning_radius,wheelbase=tractor_wheelbase)
+                    combined=list(nominal)
+                    for segment in parts:
+                        if not segment:continue
+                        if Geodesy.distancebet(combined[-1],segment[0])>.01:
+                            raise ValueError('Headland connection gap')
+                        combined.extend(segment[1:])
+                    nominal_attempts.append((True,reverse_nominal,combined,
+                                             self.planning_warnings[mark:]))
+                except ValueError as exc:
+                    nominal_attempts.append((False,reverse_nominal,nominal,
+                                             self.planning_warnings[mark:]+
+                                             ['Headland incomplete: '+str(exc)]))
+                del self.planning_warnings[mark:]
+                if nominal_attempts[-1][0]:break
+            complete,reversed_exit,final_track,warnings=next(
+                (item for item in nominal_attempts if item[0]),nominal_attempts[0])
+            self.planning_warnings.extend(warnings)
+            if reversed_exit:self.planning_warnings.append(
+                'Nominal final-track exit reversed to enable headland coverage')
+            for warning in self.planning_warnings:
+                print('WARNING - UNVALIDATED PATH:',warning)
+        else:
+            _,used_reverse,final_track = min(candidates,key=lambda c:c[0])
+            print('Final track exit:', 'reversed' if used_reverse else 'original')
         # path_length = sum(Geodesy.distancebet(a, b)
         #     for a, b in zip(final_track, final_track[1:]))
 
