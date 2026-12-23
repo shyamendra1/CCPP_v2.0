@@ -1,0 +1,1793 @@
+[
+  {
+    "field": "test1",
+    "status": "generated",
+    "seconds": 0.293,
+    "points": 2077,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "ETDC2",
+    "status": "generated",
+    "seconds": 1.271,
+    "points": 2954,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (274 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (274 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "ETDC1",
+    "status": "generated",
+    "seconds": 0.572,
+    "points": 2817,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "test2",
+    "status": "generated",
+    "seconds": 0.467,
+    "points": 3077,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test3",
+    "status": "generated",
+    "seconds": 0.303,
+    "points": 1750,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test4",
+    "status": "generated",
+    "seconds": 0.404,
+    "points": 2454,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test5",
+    "status": "generated",
+    "seconds": 5.012,
+    "points": 5884,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test6",
+    "status": "generated",
+    "seconds": 1.756,
+    "points": 2715,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test7",
+    "status": "generated",
+    "seconds": 0.283,
+    "points": 1807,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test8",
+    "status": "generated",
+    "seconds": 1.617,
+    "points": 5723,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test9",
+    "status": "generated",
+    "seconds": 1.791,
+    "points": 2893,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test10",
+    "status": "generated",
+    "seconds": 0.489,
+    "points": 3351,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test11",
+    "status": "generated",
+    "seconds": 3.73,
+    "points": 3856,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (392 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "test12",
+    "status": "generated",
+    "seconds": 1.031,
+    "points": 3957,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test13",
+    "status": "generated",
+    "seconds": 2.341,
+    "points": 2948,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (225 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "test14",
+    "status": "generated",
+    "seconds": 4.714,
+    "points": 6179,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "test15",
+    "status": "generated",
+    "seconds": 0.78,
+    "points": 3404,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "plot1",
+    "status": "generated",
+    "seconds": 1.409,
+    "points": 5972,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "plot2",
+    "status": "generated",
+    "seconds": 7.288,
+    "points": 9780,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "plot3",
+    "status": "generated",
+    "seconds": 19.829,
+    "points": 25478,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "plot5",
+    "status": "generated",
+    "seconds": 25.285,
+    "points": 4239,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "plot8",
+    "status": "generated",
+    "seconds": 1.108,
+    "points": 5944,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "plot9",
+    "status": "generated",
+    "seconds": 3.445,
+    "points": 6432,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (624 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (624 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "plot10",
+    "status": "generated",
+    "seconds": 5.093,
+    "points": 7401,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (546 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (546 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "plot11",
+    "status": "generated",
+    "seconds": 7.309,
+    "points": 6487,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (570 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (570 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "plot13",
+    "status": "generated",
+    "seconds": 1.649,
+    "points": 6012,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "plot14",
+    "status": "generated",
+    "seconds": 8.466,
+    "points": 8175,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "t1",
+    "status": "generated",
+    "seconds": 0.92,
+    "points": 3953,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "t2",
+    "status": "generated",
+    "seconds": 4.948,
+    "points": 5938,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "t3",
+    "status": "generated",
+    "seconds": 0.92,
+    "points": 4126,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "t4",
+    "status": "generated",
+    "seconds": 4.727,
+    "points": 5876,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "t6",
+    "status": "generated",
+    "seconds": 1.358,
+    "points": 2884,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "t8",
+    "status": "generated",
+    "seconds": 2.929,
+    "points": 4390,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "t9",
+    "status": "generated",
+    "seconds": 0.647,
+    "points": 4128,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "t10",
+    "status": "generated",
+    "seconds": 2.569,
+    "points": 4607,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "01",
+    "status": "generated",
+    "seconds": 1.411,
+    "points": 3197,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "02",
+    "status": "generated",
+    "seconds": 0.452,
+    "points": 3649,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 3
+  },
+  {
+    "field": "o3",
+    "status": "generated",
+    "seconds": 2.286,
+    "points": 3512,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "o4",
+    "status": "generated",
+    "seconds": 5.313,
+    "points": 8133,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 8
+  },
+  {
+    "field": "o5",
+    "status": "generated",
+    "seconds": 1.187,
+    "points": 2801,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (312 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (312 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "o6",
+    "status": "generated",
+    "seconds": 0.737,
+    "points": 5595,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 3
+  },
+  {
+    "field": "o7",
+    "status": "generated",
+    "seconds": 0.411,
+    "points": 2809,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "o8",
+    "status": "generated",
+    "seconds": 0.999,
+    "points": 4888,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "o9",
+    "status": "generated",
+    "seconds": 0.535,
+    "points": 3409,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "o10",
+    "status": "generated",
+    "seconds": 5.41,
+    "points": 5972,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (758 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (758 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "hariya",
+    "status": "generated",
+    "seconds": 0.68,
+    "points": 3096,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "q1",
+    "status": "generated",
+    "seconds": 0.396,
+    "points": 2516,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "TF1",
+    "status": "generated",
+    "seconds": 2.152,
+    "points": 4572,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "TF2",
+    "status": "generated",
+    "seconds": 0.317,
+    "points": 4520,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 3
+  },
+  {
+    "field": "TF3",
+    "status": "generated",
+    "seconds": 0.605,
+    "points": 3900,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "TF4",
+    "status": "generated",
+    "seconds": 39.257,
+    "points": 23118,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 9
+  },
+  {
+    "field": "T5",
+    "status": "generated",
+    "seconds": 0.715,
+    "points": 4176,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "T6",
+    "status": "generated",
+    "seconds": 3.085,
+    "points": 4349,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "T7",
+    "status": "generated",
+    "seconds": 1.817,
+    "points": 2998,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "T8",
+    "status": "generated",
+    "seconds": 3.983,
+    "points": 11301,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "T9",
+    "status": "generated",
+    "seconds": 2.073,
+    "points": 1448,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (134 connector trials); requires different track arrangement or turning area; reversed exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "T10",
+    "status": "generated",
+    "seconds": 1.889,
+    "points": 2237,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "T11",
+    "status": "generated",
+    "seconds": 0.369,
+    "points": 1655,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "T12",
+    "status": "generated",
+    "seconds": 9.176,
+    "points": 8480,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "T13",
+    "status": "generated",
+    "seconds": 0.348,
+    "points": 2756,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 3
+  },
+  {
+    "field": "T14",
+    "status": "generated",
+    "seconds": 2.061,
+    "points": 6059,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 3
+  },
+  {
+    "field": "T15",
+    "status": "generated",
+    "seconds": 8.262,
+    "points": 17234,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "T16",
+    "status": "generated",
+    "seconds": 28.265,
+    "points": 28853,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 19
+  },
+  {
+    "field": "T17",
+    "status": "generated",
+    "seconds": 0.784,
+    "points": 2758,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 12
+  },
+  {
+    "field": "T18",
+    "status": "generated",
+    "seconds": 4.703,
+    "points": 11939,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 13
+  },
+  {
+    "field": "etdc1",
+    "status": "generated",
+    "seconds": 1.313,
+    "points": 2783,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (234 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (234 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "T21",
+    "status": "generated",
+    "seconds": 1.712,
+    "points": 6260,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "T22",
+    "status": "generated",
+    "seconds": 1.282,
+    "points": 5159,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "T23",
+    "status": "generated",
+    "seconds": 0.362,
+    "points": 3683,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 3
+  },
+  {
+    "field": "Demo Field",
+    "status": "generated",
+    "seconds": 2.697,
+    "points": 470,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "KA_1",
+    "status": "generated",
+    "seconds": 5.904,
+    "points": 4227,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (417 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "KA_2",
+    "status": "generated",
+    "seconds": 1.749,
+    "points": 5767,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "KA_3",
+    "status": "generated",
+    "seconds": 5.707,
+    "points": 5672,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (610 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (610 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "KA_4",
+    "status": "generated",
+    "seconds": 3.314,
+    "points": 5378,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (552 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (552 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "KA_5",
+    "status": "generated",
+    "seconds": 3.285,
+    "points": 3498,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (314 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (314 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "KA_6",
+    "status": "generated",
+    "seconds": 4.327,
+    "points": 6507,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (542 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (542 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 7
+  },
+  {
+    "field": "KA_7",
+    "status": "generated",
+    "seconds": 1.522,
+    "points": 3417,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (338 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (338 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "KA_8",
+    "status": "generated",
+    "seconds": 3.514,
+    "points": 2479,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (96 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "KA_9",
+    "status": "generated",
+    "seconds": 1.38,
+    "points": 4205,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_1",
+    "status": "generated",
+    "seconds": 2.508,
+    "points": 548,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_2",
+    "status": "generated",
+    "seconds": 0.453,
+    "points": 2728,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_3",
+    "status": "generated",
+    "seconds": 1.872,
+    "points": 470,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (159 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (159 connector trials); requires different track arrangement or turning area",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_4",
+    "status": "generated",
+    "seconds": 0.039,
+    "points": 446,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (6 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (6 connector trials); requires different track arrangement or turning area",
+      "Headland incomplete: Insufficient edge length for minimum-radius corner"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_5",
+    "status": "generated",
+    "seconds": 2.382,
+    "points": 2099,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (122 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_6",
+    "status": "generated",
+    "seconds": 4.072,
+    "points": 1971,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (101 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_7",
+    "status": "generated",
+    "seconds": 1.018,
+    "points": 2529,
+    "error": null,
+    "warnings": [],
+    "headland_items": 5
+  },
+  {
+    "field": "HR_8",
+    "status": "generated",
+    "seconds": 3.231,
+    "points": 549,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_9",
+    "status": "generated",
+    "seconds": 1.606,
+    "points": 548,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_10",
+    "status": "generated",
+    "seconds": 0.036,
+    "points": 512,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Headland incomplete: Offset leaves the field; concave or narrow field needs a polygon-offset planner"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_11",
+    "status": "generated",
+    "seconds": 2.056,
+    "points": 2339,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_12",
+    "status": "generated",
+    "seconds": 2.622,
+    "points": 394,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_14",
+    "status": "generated",
+    "seconds": 0.369,
+    "points": 1433,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_15",
+    "status": "generated",
+    "seconds": 0.74,
+    "points": 1754,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_16",
+    "status": "generated",
+    "seconds": 0.294,
+    "points": 1738,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_17",
+    "status": "generated",
+    "seconds": 0.472,
+    "points": 1499,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_20",
+    "status": "generated",
+    "seconds": 3.511,
+    "points": 548,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_21",
+    "status": "generated",
+    "seconds": 2.204,
+    "points": 627,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_22",
+    "status": "generated",
+    "seconds": 3.613,
+    "points": 470,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required",
+      "Headland incomplete: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_23",
+    "status": "generated",
+    "seconds": 0.437,
+    "points": 1822,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (34 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (34 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "HR_24",
+    "status": "generated",
+    "seconds": 3.958,
+    "points": 3277,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (329 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_25",
+    "status": "generated",
+    "seconds": 3.195,
+    "points": 2824,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (250 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_26",
+    "status": "generated",
+    "seconds": 2.143,
+    "points": 4202,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (394 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (394 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_27",
+    "status": "generated",
+    "seconds": 5.364,
+    "points": 7558,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_28",
+    "status": "generated",
+    "seconds": 3.652,
+    "points": 5400,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (508 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (508 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 7
+  },
+  {
+    "field": "HR_29",
+    "status": "generated",
+    "seconds": 3.48,
+    "points": 4410,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (366 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_30",
+    "status": "generated",
+    "seconds": 3.143,
+    "points": 4033,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_31",
+    "status": "generated",
+    "seconds": 3.646,
+    "points": 4598,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_32",
+    "status": "generated",
+    "seconds": 2.298,
+    "points": 3070,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_33",
+    "status": "generated",
+    "seconds": 2.567,
+    "points": 4002,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (270 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (270 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 7
+  },
+  {
+    "field": "HR_34",
+    "status": "generated",
+    "seconds": 1.419,
+    "points": 2659,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (236 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (236 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_35",
+    "status": "generated",
+    "seconds": 0.775,
+    "points": 3442,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_36",
+    "status": "generated",
+    "seconds": 0.02,
+    "points": 1253,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 9
+  },
+  {
+    "field": "HR_37",
+    "status": "generated",
+    "seconds": 0.012,
+    "points": 836,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 8
+  },
+  {
+    "field": "HR_38",
+    "status": "generated",
+    "seconds": 1.694,
+    "points": 3489,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (250 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (250 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "HR_39",
+    "status": "generated",
+    "seconds": 4.787,
+    "points": 4407,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (225 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (225 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "HR_40",
+    "status": "generated",
+    "seconds": 0.014,
+    "points": 1220,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "HR_41",
+    "status": "generated",
+    "seconds": 5.046,
+    "points": 5198,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_1",
+    "status": "generated",
+    "seconds": 2.045,
+    "points": 6783,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_2",
+    "status": "generated",
+    "seconds": 2.037,
+    "points": 5959,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_3",
+    "status": "generated",
+    "seconds": 6.604,
+    "points": 5523,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (391 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (391 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_4",
+    "status": "generated",
+    "seconds": 4.978,
+    "points": 5690,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_5",
+    "status": "generated",
+    "seconds": 0.034,
+    "points": 2211,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "PB_6",
+    "status": "generated",
+    "seconds": 0.03,
+    "points": 1876,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "PB_7",
+    "status": "generated",
+    "seconds": 0.026,
+    "points": 1991,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "PB_8",
+    "status": "generated",
+    "seconds": 0.04,
+    "points": 1642,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 11
+  },
+  {
+    "field": "PB_9",
+    "status": "generated",
+    "seconds": 2.304,
+    "points": 6136,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "PB_10",
+    "status": "generated",
+    "seconds": 0.055,
+    "points": 3350,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 7
+  },
+  {
+    "field": "PB_11",
+    "status": "generated",
+    "seconds": 0.036,
+    "points": 2245,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 10
+  },
+  {
+    "field": "PB_12",
+    "status": "generated",
+    "seconds": 3.151,
+    "points": 4629,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (444 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (444 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "PB_13",
+    "status": "generated",
+    "seconds": 1.355,
+    "points": 3071,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (276 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (276 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_14",
+    "status": "generated",
+    "seconds": 1.332,
+    "points": 6076,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "PB_15",
+    "status": "generated",
+    "seconds": 1.476,
+    "points": 3713,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 3
+  },
+  {
+    "field": "PB_16",
+    "status": "generated",
+    "seconds": 0.023,
+    "points": 2003,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 7
+  },
+  {
+    "field": "PB_17",
+    "status": "generated",
+    "seconds": 0.036,
+    "points": 3743,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 7
+  },
+  {
+    "field": "PB_18",
+    "status": "generated",
+    "seconds": 0.024,
+    "points": 1993,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "PB_19",
+    "status": "generated",
+    "seconds": 0.641,
+    "points": 3943,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_20",
+    "status": "generated",
+    "seconds": 1.807,
+    "points": 5184,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_21",
+    "status": "generated",
+    "seconds": 1.401,
+    "points": 6329,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_22",
+    "status": "generated",
+    "seconds": 0.037,
+    "points": 3353,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 9
+  },
+  {
+    "field": "PB_23",
+    "status": "generated",
+    "seconds": 9.919,
+    "points": 6407,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (417 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_27",
+    "status": "generated",
+    "seconds": 0.037,
+    "points": 3311,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 8
+  },
+  {
+    "field": "PB_28",
+    "status": "generated",
+    "seconds": 1.027,
+    "points": 4992,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_29",
+    "status": "generated",
+    "seconds": 0.034,
+    "points": 2089,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 8
+  },
+  {
+    "field": "PB_30",
+    "status": "generated",
+    "seconds": 6.619,
+    "points": 7426,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "PB_31",
+    "status": "generated",
+    "seconds": 0.023,
+    "points": 1767,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 7
+  },
+  {
+    "field": "PB_32",
+    "status": "generated",
+    "seconds": 1.441,
+    "points": 6525,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_33",
+    "status": "generated",
+    "seconds": 10.185,
+    "points": 6722,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No forward-only, boundary-safe H1 entry for this final pose; a different last-track exit or a reverse maneuver is required; reversed exit: No crossing-free route found within bounded local repair (638 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_34",
+    "status": "generated",
+    "seconds": 0.031,
+    "points": 1502,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 8
+  },
+  {
+    "field": "PB_35",
+    "status": "generated",
+    "seconds": 2.516,
+    "points": 7669,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_36",
+    "status": "generated",
+    "seconds": 2.044,
+    "points": 5756,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_37",
+    "status": "generated",
+    "seconds": 0.031,
+    "points": 2108,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "PB_38",
+    "status": "generated",
+    "seconds": 1.696,
+    "points": 6121,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_39",
+    "status": "generated",
+    "seconds": 3.015,
+    "points": 9247,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_40",
+    "status": "generated",
+    "seconds": 1.09,
+    "points": 5545,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_41",
+    "status": "generated",
+    "seconds": 3.762,
+    "points": 3289,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (844 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (844 connector trials); requires different track arrangement or turning area",
+      "Headland incomplete: Insufficient edge length for minimum-radius corner"
+    ],
+    "headland_items": 8
+  },
+  {
+    "field": "PB_42",
+    "status": "generated",
+    "seconds": 0.023,
+    "points": 2150,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 6
+  },
+  {
+    "field": "PB_43",
+    "status": "generated",
+    "seconds": 2.278,
+    "points": 7504,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_44",
+    "status": "generated",
+    "seconds": 5.251,
+    "points": 5787,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_45",
+    "status": "generated",
+    "seconds": 0.854,
+    "points": 4231,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "PB_46",
+    "status": "generated",
+    "seconds": 6.113,
+    "points": 6361,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_47",
+    "status": "generated",
+    "seconds": 8.112,
+    "points": 7761,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_48",
+    "status": "generated",
+    "seconds": 1.946,
+    "points": 6343,
+    "error": null,
+    "warnings": [],
+    "headland_items": 4
+  },
+  {
+    "field": "PB_49",
+    "status": "generated",
+    "seconds": 0.034,
+    "points": 2673,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: Local turn repair currently supports convex inner polygons only; reversed exit: Local turn repair currently supports convex inner polygons only",
+      "Headland incomplete: Concave field requires topology-aware offset planning"
+    ],
+    "headland_items": 8
+  },
+  {
+    "field": "PB_50",
+    "status": "generated",
+    "seconds": 6.431,
+    "points": 7373,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (10 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 5
+  },
+  {
+    "field": "PB_51",
+    "status": "generated",
+    "seconds": 0.569,
+    "points": 2802,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (40 connector trials); requires different track arrangement or turning area"
+    ],
+    "headland_items": 4
+  },
+  {
+    "field": "Random",
+    "status": "generated",
+    "seconds": 10.468,
+    "points": 7598,
+    "error": null,
+    "warnings": [
+      "No fully validated interior-to-headland route: original exit: No crossing-free route found within bounded local repair (554 connector trials); requires different track arrangement or turning area; reversed exit: No crossing-free route found within bounded local repair (554 connector trials); requires different track arrangement or turning area",
+      "Nominal final-track exit reversed to enable headland coverage"
+    ],
+    "headland_items": 4
+  }
+]

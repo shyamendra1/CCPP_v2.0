@@ -90,6 +90,53 @@ def _staged_entries(pose, heading, ring, edges, bridges, poly, core,
     return sorted(candidates, key=lambda c: c[0])[:1]
 
 
+def _corridor_entries(pose, heading, ring, edges, bridges, poly, core,
+                      width, radius, half, front, rear, margin):
+    """Bounded two-leg geodesic search from the unchanged final pose.
+
+    The first leg must leave the working core monotonically; the second
+    leg stays outside it. No track reversal or changes to headland passes.
+    """
+    valid_edges=[]
+    safe=max(1.,front,rear)+margin
+    for e,edge in enumerate(edges):
+        corner=(e-1)%len(poly)
+        if any(corner not in bridges[k] for k in bridges):continue
+        a,b=ring[edge[0]],ring[edge[1]]
+        length=G.distancebet(a,b)
+        if length<=2*safe:continue
+        h=G.angle(a,b)[0]
+        valid_edges.append((e,corner,edge,length,h))
+    stages=[]
+    # Candidate poses lie in the headland corridor, not in the core.
+    # The ring itself is a known footprint-safe reference.
+    for e,corner,edge,length,h in valid_edges:
+        for f in (.2,.5,.8):
+            stage=G.point_on_edge(ring,edge,length*f)
+            for sh in (h,(h+90)%360,(h+180)%360,(h+270)%360):
+                first=_connect(pose,heading,stage,sh,radius,poly,width,half,front,rear)
+                if first and _monotone_exit(first[1],core):
+                    stages.append((first[0],stage,sh,first[1]))
+    stages.sort(key=lambda t:t[0])
+    stages=stages[:12]
+    best=None
+    for e,corner,edge,length,h in valid_edges:
+        for f in (.25,.5,.75):
+            goal=G.point_on_edge(ring,edge,length*f)
+            for cost,stage,sh,first_path in stages:
+                if G.distancebet(stage,goal)<.1 and abs(G.difference(sh,h))<1:
+                    second=(0.,[stage,goal])
+                else:
+                    second=_connect(stage,sh,goal,h,radius,poly,width,half,front,rear,
+                                    core=core)
+                if not second:continue
+                path=first_path+second[1][1:]
+                if not _monotone_exit(path,core):continue
+                candidate=(cost+second[0],e,corner,goal,path)
+                if best is None or candidate[0]<best[0]:best=candidate
+    return [best] if best else []
+
+
 def generate_headland_coverage(interior,boundary,width,radius,wheelbase,
                                vehicle_width=None,front_overhang=0,rear_overhang=0,
                                margin=.05):
@@ -217,6 +264,10 @@ def generate_headland_coverage(interior,boundary,width,radius,wheelbase,
         entries = _staged_entries(pose, heading, ring, edges, bridges, poly,
                                   core, width, radius, half,
                                   front_overhang, rear_overhang, margin)
+    if not entries:
+        entries=_corridor_entries(pose,heading,ring,edges,bridges,poly,core,
+                                  width,radius,half,front_overhang,
+                                  rear_overhang,margin)
     if not entries and not any(bridges[k] for k in bridges):
         raise ValueError('No feasible corner bridges between headland passes; '
                          'H1 entry search cannot solve this geometry')

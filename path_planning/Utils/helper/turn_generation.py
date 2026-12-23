@@ -198,112 +198,149 @@ class GenerateTurn:
 
         return arranged
 
-    def generate_turns(
-        self,
-        tracks,
-        application_width,
-        turning_radius,
-        tractor_wheelbase,
-        reverse_last=False,
-        boundary=None
-    ):
-        """
-        Arrange tracks, orient them in a snake pattern, and generate
-        turns between the exit of one track and the entry of the next.
-        """
+    def generate_turns(self, tracks, application_width, turning_radius,
+                       tractor_wheelbase, reverse_last=False, boundary=None,
+                       work_polygon=None):
+        """Bounded local track-order repair; never skip or fabricate a turn.
 
-        arranged = self.arrange(
-            tracks,
-            application_width,
-            turning_radius,
-            tractor_wheelbase
-        )
-
+        Preserve the original ordering when feasible. At an infeasible
+        transition, explore nearby unvisited tracks with bounded backtracking.
+        The original final track remains last for headland-entry compatibility.
+        """
+        if boundary is None or work_polygon is None:
+            raise ValueError('Supply boundary and work_polygon to generate_turns')
+        arranged=self.arrange(tracks,application_width,turning_radius,
+                              tractor_wheelbase)
         if not arranged:
             return []
-
-        # First orient every track according to the required driving direction.
-        oriented_tracks = []
-
-        for i, track in enumerate(arranged):
-            start, end = track
-
-            if i % 2 == 0:
-                oriented_tracks.append([start, end])
-            else:
-                oriented_tracks.append([end, start])
-        if reverse_last and len(oriented_tracks) >= 2:
-            oriented_tracks[-1].reverse()
-
-        #print(oriented_tracks)
-
-        final_track = []
-
-        for i, current_track in enumerate(oriented_tracks):
-            current_entry = current_track[0]
-            current_exit = current_track[1]
-
-            final_track.append(current_track)
-
-            if i >= len(oriented_tracks) - 1:
-                continue
-
-            next_track = oriented_tracks[i + 1]
-            next_entry = next_track[0]
-
-            # Use the actual tractor travel direction.
-            current_travel_bearing = self.geo.angle(
-                current_entry,
-                current_exit
-            )[0]
-
-            if reverse_last and i == len(oriented_tracks) - 2:
-                if boundary is None:
-                    raise ValueError('Boundary required for alternative last-track exit')
-                polygon = [list(edge[0]) for edge in boundary]
-                if len(polygon)>1 and self.geo.distancebet(polygon[0],polygon[-1])<.01:
-                    polygon.pop()
-                next_heading = self.geo.angle(next_track[0],next_track[1])[0]
-                # Find the shortest feasible forward-only approach to reversed last track.
-                connector = None
-                for mode,lengths in self.geo.dubins_options(
-                        current_exit,current_travel_bearing,next_entry,
-                        next_heading,turning_radius):
-                    path = self.geo.sample_dubins(current_exit,current_travel_bearing,
-                        next_entry,next_heading,turning_radius,mode,lengths,.25)
-                    if path and self.geo.footprint_valid(path,polygon,
-                            application_width,application_width/2):
-                        connector = path
-                        break
-                if connector is None:
-                    raise ValueError('Reversed final track has no boundary-safe forward connector')
-                final_track.append(connector[1:])
-                continue
+        field=[list(e[0]) for e in boundary]
+        if len(field)>1 and self.geo.distancebet(field[0],field[-1])<.01:
+            field.pop()
+        inner=[list(p) for p in work_polygon]
+        if len(inner)>1 and self.geo.distancebet(inner[0],inner[-1])<.01:
+            inner.pop()
+        if len(inner)<3:
+            raise ValueError('Invalid protected working polygon')
+        # Project locally to metres for exact convex segment clipping.
+        from math import hypot
+        lat0,lon0=inner[0]
+        scale_y=self.geo.EARTH_RADIUS*pi/180
+        scale_x=scale_y*cos(radians(lat0))
+        def xy(p):return ((p[1]-lon0)*scale_x,(p[0]-lat0)*scale_y)
+        vertices=[xy(p) for p in inner]
+        area=sum(vertices[i][0]*vertices[(i+1)%len(vertices)][1]
+                 -vertices[(i+1)%len(vertices)][0]*vertices[i][1]
+                 for i in range(len(vertices)))
+        sign=1 if area>0 else -1
+        for i in range(len(vertices)):
+            a,b,c=(vertices[(i+j)%len(vertices)] for j in (0,1,2))
+            cross=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])
+            if sign*cross < -1e-5:
+                raise ValueError('Local turn repair currently supports convex inner polygons only')
+        edges=[]
+        for a,b in zip(vertices,vertices[1:]+vertices[:1]):
+            dx,dy=b[0]-a[0],b[1]-a[1]
+            size=hypot(dx,dy)
+            if size<1e-6:raise ValueError('Degenerate inner polygon')
+            edges.append((a,dx,dy,size))
+        def crosses_core(path):
+            for p,q in zip(path,path[1:]):
+                x0,y0=xy(p);x1,y1=xy(q)
+                low,high=0.,1.
+                for (ax,ay),dx,dy,size in edges:
+                    f0=sign*(dx*(y0-ay)-dy*(x0-ax))/size
+                    f1=sign*(dx*(y1-ay)-dy*(x1-ax))/size
+                    slope=f1-f0
+                    if abs(slope)<1e-10:
+                        if f0<=.06:high=-1;break
+                    else:
+                        cut=(.06-f0)/slope
+                        if slope>0:low=max(low,cut)
+                        else:high=min(high,cut)
+                    if high<=low:break
+                if high>low+1e-8:return True
+            return False
+        def valid(path):
+            if not path or len(path)<2 or crosses_core(path):return False
+            return self.geo.footprint_valid(self.geo.densify(path,.45),
+                                            field,application_width,
+                                            application_width/2)
+        oriented=[]
+        for i,(a,b) in enumerate(arranged):
+            oriented.append([list(a),list(b)] if i%2==0 else [list(b),list(a)])
+        last=len(oriented)-1
+        # Cache each oriented pair's validated connector; most candidates
+        # are reused during limited backtracking.
+        cache={}
+        trials=[0]
+        def connector(i,di,j,dj):
+            key=(i,di,j,dj)
+            if key in cache:return cache[key]
+            trials[0]+=1
+            a,b=oriented[i][::(-1 if di else 1)]
+            c,d=oriented[j][::(-1 if dj else 1)]
+            h0=self.geo.angle(a,b)[0]
+            h1=self.geo.angle(c,d)[0]
+            result=None
+            # Keep the existing flatturn untouched, but accept only if
+            # endpoint tangents and protected working area are valid.
             try:
-                turn = self.flatturn(
-                    current_exit,
-                    next_entry,
-                    turning_radius,
-                    1,
-                    current_travel_bearing
-                )
-
-                if turn:
-                    final_track.append(turn[1:])
-
-            except Exception as exc:
-                print(
-                    f"Turn generation failed between tracks "
-                    f"{i} and {i + 1}: {exc}"
-                )
-
-        #print(final_track)
-        flat_track = []
-
-        for segment in final_track:
-            if not segment:
-                continue
-
-            flat_track.extend(segment)
-
-        return flat_track
+                proposed=self.flatturn(b,c,turning_radius,1,h0)
+                if valid(proposed):
+                    t0=self.geo.angle(proposed[0],proposed[1])[0]
+                    t1=self.geo.angle(proposed[-2],proposed[-1])[0]
+                    if (abs(self.geo.difference(t0,h0))<=6 and
+                        abs(self.geo.difference(t1,h1))<=6):
+                        result=proposed
+            except (ValueError,ZeroDivisionError,OverflowError):
+                pass
+            if result is None:
+                direct=self.geo.distancebet(b,c)
+                for mode,lengths in self.geo.dubins_options(b,h0,c,h1,turning_radius):
+                    if sum(lengths)*turning_radius>direct+3*pi*turning_radius:
+                        continue
+                    path=self.geo.sample_dubins(b,h0,c,h1,turning_radius,
+                                                mode,lengths,.35)
+                    if valid(path):result=path;break
+            cache[key]=result
+            return result
+        # Initial track and orientation are unchanged. Only local successors
+        # are rearranged. The original final track is reserved until last.
+        order=[(0,0)]
+        paths=[]
+        remaining=list(range(1,len(oriented)))
+        max_trials=max(120,min(800,12*len(oriented)))
+        def solve():
+            if not remaining:return True
+            if trials[0]>=max_trials:return False
+            i,di=order[-1]
+            if len(remaining)==1:
+                candidates=[remaining[0]]
+            else:
+                candidates=[j for j in remaining[:5] if j!=last]
+            # Preferred orientation first; flip only if needed.
+            for j in candidates:
+                if trials[0]>=max_trials:return False
+                dirs=(int(reverse_last),) if j==last else (0,1)
+                for dj in dirs:
+                    turn=connector(i,di,j,dj)
+                    if turn is None:continue
+                    original_position=remaining.index(j)
+                    remaining.remove(j)
+                    order.append((j,dj));paths.append(turn)
+                    if solve():return True
+                    paths.pop();order.pop()
+                    remaining.insert(original_position,j)
+            return False
+        if len(oriented)>1 and not solve():
+            raise ValueError('No crossing-free route found within bounded local '
+                             f'repair ({trials[0]} connector trials); '
+                             'requires different track arrangement or turning area')
+        self.last_turn_order=tuple(order)
+        result=list(oriented[0])
+        for (j,dj),turn in zip(order[1:],paths):
+            a,b=oriented[j][::(-1 if dj else 1)]
+            result.extend(turn[1:]);result.append(b)
+        if len(order)!=len(oriented) or len(set(i for i,_ in order))!=len(oriented):
+            raise ValueError('Track coverage invariant violated')
+        return result
