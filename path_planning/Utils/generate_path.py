@@ -167,7 +167,7 @@ class Path_plan:
                 "No valid inner headland polygon generated. "
                 "Check inward offset, field geometry, "
                 "and headland intersections."
-            )            
+            )
 
         planner = GenerateTracks(
                     best_headland_polygon,

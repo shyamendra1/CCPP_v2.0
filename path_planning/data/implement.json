@@ -1,22 +1,22 @@
 [
     {
-        "type": "Rotavator",
-        "name": "rotavator1",
-        "width": 1.9
-    },
-    {
         "type": "Cultivator",
-        "name": "cultivator test",
+        "name": "Cultivator 1",
         "width": 2.2
     },
     {
         "type": "Rotavator",
-        "name": "small_rota",
+        "name": "Rotavator 1",
+        "width": 1.9
+    },
+    {
+        "type": "Rotavator",
+        "name": "Rotavator 2",
         "width": 1.5
     },
     {
         "type": "Rotavator",
-        "name": "large_rota",
+        "name": "Rotavator 3",
         "width": 2.5
     }
 ]
