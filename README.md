@@ -11,6 +11,9 @@ sequencing, smooth turning maneuvers, and headland coverage.
 The objective is to achieve systematic field coverage while
 considering vehicle turning requirements and field geometry.
 
+<img src="media/image1.png" alt="CCPP" width="400">
+<img src="media/image2.png" alt="CCPP" width="412">
+
 ## Features
 
 ### 1. Boundary Marking
